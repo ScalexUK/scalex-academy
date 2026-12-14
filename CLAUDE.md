@@ -135,7 +135,7 @@ public/
 
 ## Deployment (Vercel, static)
 
-Hosted on Vercel, deployed from GitHub (`ScalexUK/scalex-academy`, branch `main`) — every push auto-deploys. It is served as a **pure static site**; `server.js` is not used in production.
+Hosted on Vercel, deployed from GitHub (`ScalexUK/scalex-academy`, branch `main`) — every push auto-deploys. It is served as a static site (`server.js` is not used in production), plus one Vercel Function under `api/` for the eBay account-deletion webhook (see below).
 
 Two deployment bugs were hit and fixed, both caused by Vercel trying to treat this as a Node server app:
 
@@ -143,6 +143,18 @@ Two deployment bugs were hit and fixed, both caused by Vercel trying to treat th
 2. **`No entrypoint found in /vercel/path0`** — with `server.js` now excluded, Vercel's auto-detected *Node.js* framework preset had no entrypoint to run. Fixed by pinning `vercel.json` to `{"framework": null, "buildCommand": null, "outputDirectory": "public"}`, which disables framework detection entirely and serves `public/` as static files.
 
 If a future change makes Vercel try to build/run something, check those two settings first. Note the Vercel MCP connector was unreliable throughout this project (contradictory 404/409/403 responses, projects reported created but not listable) — the dashboard UI is the reliable path for project-level operations.
+
+## eBay account-deletion endpoint (`api/ebay/account-deletion.mjs`)
+
+Added for the client's separate **ScaleX UK eBay seller tools**: eBay requires every app with production API keys to run a Marketplace Account Deletion webhook. It lives at **`https://scalexuk.org/api/ebay/account-deletion`**, is a single Vercel Function and **does not touch the website**. Nothing in `public/`, `server.js` or `vercel.json` was changed for it.
+
+- **What it does** (per https://developer.ebay.com/develop/guides/sell/marketplace-user-account-deletion):
+  - `GET ?challenge_code=` returns `{"challengeResponse": sha256(code + EBAY_VERIFICATION_TOKEN + endpoint)}`.
+  - `POST` notifications are checked against `X-EBAY-SIGNATURE`: ECDSA, using eBay's public key from the official Notification API `getPublicKey`, with a client-credentials app token. Valid notices get 204, and invalid or missing signatures get 412, as eBay's SDKs do.
+- **Data minimisation:** eBay notifies for *all* eBay users. A notice is stored in Vercel Blob only if its keyed hash (HMAC-SHA256 with `SCALEX_READ_TOKEN`) matches the allowlist that the client's ScaleX desktop app uploads. The app then erases that buyer's data locally and deletes the notice (`?sync`, `?list`, `?ack`, all Bearer `SCALEX_READ_TOKEN`). No usernames are ever stored here.
+- **Env vars** (all Sensitive, in the Vercel project): `EBAY_VERIFICATION_TOKEN`, `SCALEX_READ_TOKEN`, `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`, plus `BLOB_READ_WRITE_TOKEN` from connecting a **public** Blob store. Optional: `EBAY_ENDPOINT_URL`, which defaults to the scalexuk.org URL. The endpoint string must match exactly what is registered in the eBay portal, so don't change the path or the domain casually.
+- **`package.json`** exists only for the `@vercel/blob` dependency. It deliberately has **no** `"type": "module"`, which would break `server.js` (CommonJS). That's why the function uses the `.mjs` extension.
+- **Tests** live in the client's ScaleX folder (`deletion_endpoint/vercel/test_website_endpoint.mjs`), not in this repo.
 
 ## The chatbot ("ScaleX Assistant")
 

@@ -1,0 +1,8 @@
+{
+  "name": "scalex-academy",
+  "private": true,
+  "description": "ScaleX Academy UK website (static, in public/) plus one Vercel Function: api/ebay/account-deletion.mjs",
+  "dependencies": {
+    "@vercel/blob": "^1.0.0"
+  }
+}
