@@ -1,5 +1,5 @@
 /**
- * eBay Marketplace Account Deletion endpoint for ScaleX UK  ->  https://scalexuk.org/api/ebay/account-deletion
+ * eBay Marketplace Account Deletion endpoint for ScaleX UK  ->  https://scalex-academy.vercel.app/api/ebay/account-deletion
  * Vercel Function (Node.js runtime, Web API handlers). Independent of the static website in /public.
  *
  * Follows https://developer.ebay.com/develop/guides/sell/marketplace-user-account-deletion
@@ -17,10 +17,10 @@
  *   EBAY_CLIENT_ID           eBay Production App ID  (only to fetch eBay's public signing key)
  *   EBAY_CLIENT_SECRET       eBay Production Cert ID
  *   BLOB_READ_WRITE_TOKEN    added automatically when a Vercel Blob store is connected to this project
- *   EBAY_ENDPOINT_URL        optional; defaults to https://scalexuk.org/api/ebay/account-deletion
+ *   EBAY_ENDPOINT_URL        optional; defaults to https://scalex-academy.vercel.app/api/ebay/account-deletion
  */
 
-const DEFAULT_ENDPOINT = "https://scalexuk.org/api/ebay/account-deletion";
+const DEFAULT_ENDPOINT = "https://scalex-academy.vercel.app/api/ebay/account-deletion";
 const EBAY_TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token";
 const EBAY_PUBLIC_KEY_URL = "https://api.ebay.com/commerce/notification/v1/public_key/";
 const KEY_TTL_MS = 60 * 60 * 1000;         // eBay recommends caching public keys for about an hour
