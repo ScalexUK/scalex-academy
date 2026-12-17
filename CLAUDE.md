@@ -18,7 +18,7 @@ The entire site lives on `public/index.html` — navigation items are same-page 
   - **TikTok Seller Centre** — £120 (UK) / €145 (Europe) / $165 (USA), 2 weeks, starts 1st & 15th of every month, Mon–Fri, 1 hour/day, Saturday Q&A. 10:00–11:00 or 20:00–21:00 UK.
   - **eBay Training** — same price, length and cadence. 11:00–12:00 or 21:00–22:00 UK.
   - **Amazon Mastery Training** — £180, 1 month. **Vinted Training** — £95, 1 week. Not confirmed, so the site says "confirmed on WhatsApp": start dates, class times, euro/dollar prices.
-  - **Etsy Training** — fee, length, dates and times are all unconfirmed. Never invent them.
+  - **Etsy Training** — £95 (client-confirmed 17 Dec 2026). Length, dates, times and euro/dollar prices are unconfirmed. Never invent them.
 - **Fee display:** fees appear on the training cards, TikTok/eBay poster chips, the Payment Information block, the enrolment form and the chatbot. Update all of them together.
 - **Hero badge** (`#enrol-status`) switches by itself on 1 January 2027 to "Enrolments for 2027 are now open" (`main.js`).
 - **All times are explicitly labeled "UK time"** everywhere they appear (training cards, poster timing chips, the enrolment form, the chatbot) — client asked for this to be unambiguous for an international audience. If you add a new place that shows a class time, label it the same way.
@@ -203,7 +203,7 @@ Nothing outstanding from the original Step 2 scope — chatbot, detailed trainin
 
 - A real payment link/checkout (Stripe Payment Link, PayPal, etc.) — client explicitly said not ready yet.
 - Publishing real bank account/sort-code details on the site — client chose to keep these WhatsApp-only for now.
-- Etsy fee and length; Amazon, Etsy and Vinted start dates and class times; Amazon and Vinted euro/dollar prices.
+- Etsy length; Amazon, Etsy and Vinted start dates, class times and euro/dollar prices.
 - Real photos of ScaleX's own staff/students — still none, by design (privacy — see "Testimonials"). The site does now use three free-license stock photos (Unsplash, no attribution required) for general atmosphere — hero, About, and Consultation sections — plus the real logo (`public/assets/logo.png`) and the real TikTok/eBay platform badges (`tiktok-badge.jpg`, `ebay-logo.png`).
 
 **Settled, not open:** VA-services (client said leave it out) and founder naming (client said use only "ScaleX Academy UK," no individual name) — see "Detailed training content" above. Don't revisit either without new instruction.
