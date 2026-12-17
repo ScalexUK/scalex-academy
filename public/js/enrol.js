@@ -3,40 +3,73 @@
 
   var WHATSAPP_NUMBER = "447356031478";
 
-  // Course data. Batch dates here are real, client-confirmed batches — unlike
-  // index.html (marketing copy, which only ever states the recurring "1st &
-  // 15th" cadence), this is the operational enrolment tool where concrete
-  // dates are exactly what's needed. See CLAUDE.md.
+  // TikTok and eBay start on the 1st and 15th of every month. Start dates are
+  // worked out from that rule, so the form can't go stale and offer dates that
+  // have already passed. FIRST_START is the first 2027 batch.
+  var FIRST_START = "2027-01-15";
+  var DATES_SHOWN = 3;
+
+  function upcomingStarts() {
+    var now = new Date();
+    var y = Number(FIRST_START.slice(0, 4));
+    var m = Number(FIRST_START.slice(5, 7)) - 1;
+    var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    if (today > FIRST_START) { y = now.getFullYear(); m = now.getMonth(); }
+    var out = [];
+    while (out.length < DATES_SHOWN) {
+      [1, 15].forEach(function (d) {
+        var iso = y + "-" + pad(m + 1) + "-" + pad(d);
+        if (iso >= FIRST_START && iso > today && out.length < DATES_SHOWN) out.push({ date: iso });
+      });
+      m += 1;
+      if (m > 11) { m = 0; y += 1; }
+    }
+    return out;
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  // Facts the client hasn't given yet (Etsy fee and length; Amazon, Etsy and
+  // Vinted start dates and class times) are never guessed: the form says they
+  // are confirmed on WhatsApp.
+  var TO_CONFIRM = "Confirmed on WhatsApp";
+  var WEEKDAY_NOTE = "Monday to Friday, 1 hour daily \u00b7 Saturday Q&A session";
+  var CONFIRM_NOTE = "We'll confirm your start date, class days and times with you on WhatsApp.";
+  var PREFERENCE = [
+    { id: "Morning", label: "Morning preferred", time: "exact time confirmed on WhatsApp" },
+    { id: "Evening", label: "Evening preferred", time: "exact time confirmed on WhatsApp" }
+  ];
+  var DATE_TO_CONFIRM = [{ date: "tbc" }];
+
   var COURSES = {
+    amazon: { name: "Amazon Mastery Training", feeGbp: 180, duration: "1 month", note: CONFIRM_NOTE, sessions: PREFERENCE, batches: DATE_TO_CONFIRM },
     tiktok: {
       name: "TikTok Seller Centre",
       feeGbp: 120,
-      durationWeeks: 2,
+      duration: "2 weeks",
+      note: WEEKDAY_NOTE,
       sessions: [
         { id: "Morning", label: "Morning", time: "10:00–11:00 UK time" },
         { id: "Evening", label: "Evening", time: "20:00–21:00 UK time" }
       ],
-      batches: [
-        { date: "2026-09-16", number: 6 },
-        { date: "2026-10-01", number: 7 },
-        { date: "2026-10-16", number: 8 }
-      ]
+      batches: upcomingStarts()
     },
     ebay: {
       name: "eBay Training",
       feeGbp: 120,
-      durationWeeks: 2,
+      duration: "2 weeks",
+      note: WEEKDAY_NOTE,
       sessions: [
         { id: "Morning", label: "Morning", time: "11:00–12:00 UK time" },
         { id: "Evening", label: "Evening", time: "21:00–22:00 UK time" }
       ],
-      batches: [
-        { date: "2026-09-16", number: 2 },
-        { date: "2026-10-01", number: 3 },
-        { date: "2026-10-16", number: 4 }
-      ]
-    }
+      batches: upcomingStarts()
+    },
+    etsy: { name: "Etsy Training", feeGbp: null, duration: TO_CONFIRM, note: CONFIRM_NOTE, sessions: PREFERENCE, batches: DATE_TO_CONFIRM },
+    vinted: { name: "Vinted Training", feeGbp: 95, duration: "1 week", note: CONFIRM_NOTE, sessions: PREFERENCE, batches: DATE_TO_CONFIRM }
   };
+
+  function feeText(course) { return course.feeGbp === null ? TO_CONFIRM : "£" + course.feeGbp; }
 
   var form = document.getElementById("enrol-form");
   if (!form) return;
@@ -45,6 +78,7 @@
   function val(id) { var el = byId(id); return el ? el.value.trim() : ""; }
 
   function fmtDate(iso) {
+    if (iso === "tbc") return "2027 date confirmed on WhatsApp";
     var d = new Date(iso + "T00:00:00");
     if (isNaN(d.getTime())) return iso;
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -78,7 +112,6 @@
       return '<label class="opt' + (i === 0 ? " checked" : "") + '">' +
         '<input type="radio" name="batch" value="' + b.date + '"' + (i === 0 ? " checked" : "") + '>' +
         '<span class="opt-title">' + fmtDate(b.date) + "</span>" +
-        '<span class="opt-sub">Batch ' + b.number + "</span>" +
         "</label>";
     }).join("");
   }
@@ -105,8 +138,10 @@
 
     byId("sum-course").textContent = course.name;
     byId("sum-batch").textContent = batch ? fmtDate(batch.value) : "Not selected";
-    byId("sum-fee").textContent = "£" + course.feeGbp;
-    byId("fee-amount").textContent = "£" + course.feeGbp;
+    byId("sum-fee").textContent = feeText(course);
+    byId("fee-amount").textContent = feeText(course);
+    byId("sum-duration").textContent = course.duration;
+    byId("sum-note").textContent = course.note;
 
     if (session) {
       var match = course.sessions.filter(function (s) { return s.id === session.value; })[0];
@@ -194,10 +229,10 @@
       "",
       "COURSE",
       "Course: " + data.course.name,
-      "Batch start: " + fmtDate(data.batch.value),
+      "Start date: " + fmtDate(data.batch.value),
       "Session: " + data.session.value + " (" + sessionTime(data) + ")",
-      "Duration: " + data.course.durationWeeks + " weeks",
-      "Course fee: £" + data.course.feeGbp,
+      "Duration: " + data.course.duration,
+      "Course fee: " + feeText(data.course),
       "",
       "STUDENT",
       "Name: " + data.fullName,
@@ -228,12 +263,12 @@
     var rows = [
       ["Reference", ref],
       ["Course", data.course.name],
-      ["Batch start", fmtDate(data.batch.value)],
+      ["Start date", fmtDate(data.batch.value)],
       ["Session", data.session.value + " (" + sessionTime(data) + ")"],
       ["Name", data.fullName],
       ["Email", data.email],
       ["WhatsApp", data.whatsapp],
-      ["Course fee", "£" + data.course.feeGbp]
+      ["Course fee", feeText(data.course)]
     ];
     byId("recap").innerHTML = rows.map(function (r) {
       return "<tr><td>" + r[0] + "</td><td>" + escapeHtml(r[1]) + "</td></tr>";
@@ -317,6 +352,13 @@
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  // enrol.html?course=amazon opens the form with that course already chosen.
+  var wanted = new URLSearchParams(window.location.search).get("course");
+  if (wanted && Object.prototype.hasOwnProperty.call(COURSES, wanted)) {
+    form.querySelector('input[name="course"][value="' + wanted + '"]').checked = true;
+    syncChecked(byId("course-group"));
+  }
 
   renderBatches();
   renderSessions();

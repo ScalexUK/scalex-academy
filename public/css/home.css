@@ -57,6 +57,7 @@
 
 .floating-card {
   position: absolute;
+  z-index: 3; /* above .hero-main-card */
   background: var(--white);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -138,21 +139,12 @@
 
 .training-card .btn { margin-top: auto; }
 
-.training-card.soon { background: var(--gray-50); border-style: dashed; }
-.badge-soon {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--amazon-accent);
-  background: #fff6e5;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  margin-bottom: var(--space-3);
-  width: fit-content;
+/* Five courses: three on the first row, two centred on the second. */
+@media (min-width: 981px) {
+  .training-grid-five { grid-template-columns: repeat(6, 1fr); }
+  .training-grid-five > .training-card { grid-column: span 2; }
+  .training-grid-five > .training-card:nth-child(4) { grid-column: 2 / span 2; }
 }
-
 @media (max-width: 980px) { .training-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .training-grid { grid-template-columns: 1fr; } }
 
@@ -375,16 +367,6 @@
   .week-columns { grid-template-columns: 1fr; }
 }
 
-/* ---------- Amazon coming soon ---------- */
-.amazon-section {
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #fff8ec, #fffefb);
-  border: 1px dashed #f0d9a8;
-  padding: var(--space-8);
-  text-align: center;
-}
-.amazon-section .poster-icon { margin: 0 auto var(--space-5); }
-
 /* ---------- Consultation ---------- */
 .consultation-card {
   background: var(--gradient-brand);
@@ -426,9 +408,12 @@
   .consultation-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
 }
 
+.payment-info { padding: var(--space-7); }
+@media (max-width: 560px) { .payment-info { padding: var(--space-5); } }
+
 .payment-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: var(--space-4);
   margin-bottom: var(--space-5);
 }

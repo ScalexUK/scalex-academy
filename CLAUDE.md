@@ -14,11 +14,13 @@ The entire site lives on `public/index.html` — navigation items are same-page 
 
 ## Business facts (confirmed with user)
 
-- **Training programmes:**
-  - **TikTok Mastery Training** — starts 1st & 15th of every month, 2 weeks, Mon–Fri, 1 hour/day, Saturday Q&A. Morning 10:00–11:00 UK, Evening 20:00–21:00 UK.
-  - **eBay Training** — same cadence (starts 1st & 15th, 2 weeks, Mon–Fri, 1 hour/day, Saturday Q&A). Morning 11:00–12:00 UK, Evening 21:00–22:00 UK.
-  - **Amazon Training** — Coming Soon. No date/price/schedule invented; CTA is "Notify Me" (opens WhatsApp with a prefilled message).
-- **Course fees (regional pricing, client-confirmed):** TikTok Mastery Training and eBay Training are both **£120 (UK) / €145 (Europe) / $165 (USA)** for the full 2-week course. £120 is shown as the headline figure on the training-overview cards and poster fee chips (both link to the full regional breakdown); all three currencies are shown together in the Payment Information block and in the chatbot's `price`/`tiktok`/`ebay` replies. There's no auto-detection of the visitor's region (static site, no backend) — customers self-select by reading the labeled UK/Europe/USA columns. Amazon Training pricing is still unconfirmed (Coming Soon — no price shown).
+- **Training programmes (updated 17 Dec 2026 to match the client's Instagram video: "Enrolments open 1st January 2027"):** names are exactly **Amazon Mastery Training, TikTok Seller Centre, eBay Training, Etsy Training, Vinted Training**. ("TikTok Mastery Training" is the old name; older sections below still use it.)
+  - **TikTok Seller Centre** — £120 (UK) / €145 (Europe) / $165 (USA), 2 weeks, starts 1st & 15th of every month, Mon–Fri, 1 hour/day, Saturday Q&A. 10:00–11:00 or 20:00–21:00 UK.
+  - **eBay Training** — same price, length and cadence. 11:00–12:00 or 21:00–22:00 UK.
+  - **Amazon Mastery Training** — £180, 1 month. **Vinted Training** — £95, 1 week. Not confirmed, so the site says "confirmed on WhatsApp": start dates, class times, euro/dollar prices.
+  - **Etsy Training** — fee, length, dates and times are all unconfirmed. Never invent them.
+- **Fee display:** fees appear on the training cards, TikTok/eBay poster chips, the Payment Information block, the enrolment form and the chatbot. Update all of them together.
+- **Hero badge** (`#enrol-status`) switches by itself on 1 January 2027 to "Enrolments for 2027 are now open" (`main.js`).
 - **All times are explicitly labeled "UK time"** everywhere they appear (training cards, poster timing chips, the enrolment form, the chatbot) — client asked for this to be unambiguous for an international audience. If you add a new place that shows a class time, label it the same way.
 - **Paid consultation:** "Paid Account Creation Consultation", **£30** flat, one-off. **Confirmed separate from course price** — it is not credited or deducted if the visitor goes on to enrol in a course (client-confirmed; see "Payment information" below). CTA opens WhatsApp with a prefilled booking message; the chatbot can now also route this (see below).
 - **WhatsApp:** +44 7356 031478 → `https://wa.me/447356031478`. Used site-wide (nav, hero, every training CTA, consultation, contact, footer, and now the chatbot's action buttons), each with a context-specific prefilled `?text=` message so ScaleX can tell which section/intent a lead came from just from the message. Verified all hrefs resolve to the correct number and encode correctly (see "Testing notes").
@@ -61,7 +63,7 @@ How the real page works:
 - **Session times switch with the course** (TikTok 10:00–11:00 / 20:00–21:00, eBay 11:00–12:00 / 21:00–22:00), and so do the batch numbers (TikTok batches 6/7/8, eBay 2/3/4). Data lives in the `COURSES` object at the top of `js/enrol.js`.
 - **Submission goes to WhatsApp**, not a server: on submit it builds a formatted enrolment message (reference code, course, batch, session, fee, student details, payment declaration, notes) and opens `wa.me/447356031478` prefilled with it. This keeps the site fully static (no backend on Vercel) and matches the WhatsApp-first design of the rest of the site. The success screen shows the reference, a recap table, a "didn't open? tap here" fallback link, and a copy-to-clipboard button.
 - **Nothing is stored anywhere** — the page says so explicitly. If real submission storage is ever wanted, that needs a backend or a form service, which the client hasn't asked for.
-- **Batch dates (16 Sep 2026, 1 Oct 2026, 16 Oct 2026) are real and client-confirmed.** This is the deliberate exception to the main site's "no specific dates, only the 1st & 15th cadence" rule: `index.html` is marketing copy, `enrol.html` is an operational tool where real dates are the point. Don't strip them here, and don't copy them into `index.html`.
+- **Start dates are now calculated** (`upcomingStarts()` in `js/enrol.js`) from the 1st & 15th rule, beginning at `FIRST_START` (15 Jan 2027), because the old fixed list had gone out of date and only offered past dates. Amazon, Etsy and Vinted show "date confirmed on WhatsApp". `enrol.html?course=amazon|tiktok|ebay|etsy|vinted` preselects a course. *Superseded:* **batch dates (16 Sep 2026, 1 Oct 2026, 16 Oct 2026) were real and client-confirmed.** This is the deliberate exception to the main site's "no specific dates, only the 1st & 15th cadence" rule: `index.html` is marketing copy, `enrol.html` is an operational tool where real dates are the point. Don't strip them here, and don't copy them into `index.html`.
 - **Linked from four places in `index.html`**: header `Enrol Now`, hero `Enrol Now`, and both posters' `Join TikTok Training` / `Join eBay Training`. All are `btn-primary` (blue), not `btn-whatsapp` — WhatsApp-green stays reserved for links that actually open WhatsApp.
 - The chatbot's `tiktok`, `ebay` and `enrol` topics also link here via the new `link` action type.
 
@@ -201,7 +203,7 @@ Nothing outstanding from the original Step 2 scope — chatbot, detailed trainin
 
 - A real payment link/checkout (Stripe Payment Link, PayPal, etc.) — client explicitly said not ready yet.
 - Publishing real bank account/sort-code details on the site — client chose to keep these WhatsApp-only for now.
-- Amazon Training pricing/dates — still Coming Soon, nothing confirmed.
+- Etsy fee and length; Amazon, Etsy and Vinted start dates and class times; Amazon and Vinted euro/dollar prices.
 - Real photos of ScaleX's own staff/students — still none, by design (privacy — see "Testimonials"). The site does now use three free-license stock photos (Unsplash, no attribution required) for general atmosphere — hero, About, and Consultation sections — plus the real logo (`public/assets/logo.png`) and the real TikTok/eBay platform badges (`tiktok-badge.jpg`, `ebay-logo.png`).
 
 **Settled, not open:** VA-services (client said leave it out) and founder naming (client said use only "ScaleX Academy UK," no individual name) — see "Detailed training content" above. Don't revisit either without new instruction.

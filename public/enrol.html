@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Enrol — ScaleX Academy UK</title>
-<meta name="description" content="Enrol in ScaleX Academy UK's live online TikTok Seller Centre or eBay training. Pick your course, batch and session, and we'll confirm your place on WhatsApp.">
+<meta name="description" content="Enrol in ScaleX Academy UK's live online Amazon, TikTok, eBay, Etsy or Vinted training. Pick your course, start date and session, and we'll confirm your place on WhatsApp.">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
     <div class="container">
       <span class="eyebrow">Online Enrolment</span>
       <h1>Enrol in Your Training</h1>
-      <p>Fill in the form below to reserve your place. We'll confirm your enrolment and payment details with you directly on WhatsApp.</p>
+      <p>Enrolments for 2027 open on 1 January. Fill in the form below to reserve your place. We'll confirm your enrolment and payment details with you directly on WhatsApp.</p>
     </div>
   </section>
 
@@ -43,12 +43,12 @@
         <span class="eyebrow">Your Selection</span>
         <div class="summary-grid">
           <div><span class="s-label">Course</span><strong id="sum-course">TikTok Seller Centre</strong></div>
-          <div><span class="s-label">Batch starts</span><strong id="sum-batch">16 September 2026</strong></div>
+          <div><span class="s-label">Starts</span><strong id="sum-batch">Not selected</strong></div>
           <div><span class="s-label">Session</span><strong id="sum-session">Not selected</strong></div>
-          <div><span class="s-label">Duration</span><strong>2 weeks</strong></div>
+          <div><span class="s-label">Duration</span><strong id="sum-duration">2 weeks</strong></div>
           <div><span class="s-label">Course fee</span><strong id="sum-fee">£120</strong></div>
         </div>
-        <p class="summary-note">Monday to Friday, 1 hour daily &middot; Saturday Q&amp;A session</p>
+        <p class="summary-note" id="sum-note">Monday to Friday, 1 hour daily &middot; Saturday Q&amp;A session</p>
       </div>
 
       <form id="enrol-form" novalidate>
@@ -60,6 +60,11 @@
           <div class="field" id="f_course">
             <label class="field-label">Course <span class="req">*</span></label>
             <div class="opt-group" id="course-group">
+              <label class="opt">
+                <input type="radio" name="course" value="amazon">
+                <span class="opt-title">Amazon Mastery Training</span>
+                <span class="opt-sub">£180 &middot; 1 month</span>
+              </label>
               <label class="opt checked">
                 <input type="radio" name="course" value="tiktok" checked>
                 <span class="opt-title">TikTok Seller Centre</span>
@@ -70,13 +75,23 @@
                 <span class="opt-title">eBay Training</span>
                 <span class="opt-sub">£120 &middot; 2 weeks</span>
               </label>
+              <label class="opt">
+                <input type="radio" name="course" value="etsy">
+                <span class="opt-title">Etsy Training</span>
+                <span class="opt-sub">Fee confirmed on WhatsApp</span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="course" value="vinted">
+                <span class="opt-title">Vinted Training</span>
+                <span class="opt-sub">£95 &middot; 1 week</span>
+              </label>
             </div>
           </div>
 
           <div class="field" id="f_batch">
-            <label class="field-label">Batch start date <span class="req">*</span></label>
+            <label class="field-label">Start date <span class="req">*</span></label>
             <div class="opt-group" id="batch-group"></div>
-            <div class="error-text">Please choose a batch.</div>
+            <div class="error-text">Please choose a start date.</div>
           </div>
 
           <div class="field" id="f_session">

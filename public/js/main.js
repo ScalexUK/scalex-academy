@@ -87,6 +87,13 @@
     }
   }
 
+  // The hero badge says when 2027 enrolments open; once that day arrives it
+  // switches by itself so the site never advertises a date in the past.
+  var enrolStatus = document.getElementById("enrol-status");
+  if (enrolStatus && new Date() >= new Date("2027-01-01T00:00:00Z")) {
+    enrolStatus.textContent = "Enrolments for 2027 are now open";
+  }
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

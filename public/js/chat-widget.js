@@ -24,29 +24,43 @@
   //
   // Ground rule for every reply below: only state things the client has
   // actually confirmed. Where something isn't confirmed (certificates,
-  // refunds, missed classes, Amazon dates), the bot says so honestly and
+  // refunds, missed classes, the Etsy fee, Amazon/Etsy/Vinted class times), the bot says so honestly and
   // hands off to a human rather than inventing an answer.
   var TOPICS = {
     tiktok: {
       keywords: ["tiktok", "tik tok", "tik-tok"],
-      menuLabel: "TikTok Mastery",
+      menuLabel: "TikTok Seller Centre",
       reply:
-        "TikTok Mastery Training starts on the 1st & 15th of every month. It runs for 2 weeks, Monday to Friday, 1 hour a day, plus a live Saturday Q&A.\n\nMorning session: 10:00–11:00 UK time\nEvening session: 20:00–21:00 UK time\nCourse fee: £120 (UK) / €145 (Europe) / $165 (USA)\n\nOne thing to know: you'll need your own TikTok Seller account set up before the course starts — we can help you with that if you need it.",
-      action: { label: "Enrol in TikTok Training", type: "link", url: ENROL_URL }
+        "TikTok Seller Centre starts on the 1st & 15th of every month. It runs for 2 weeks, Monday to Friday, 1 hour a day, plus a live Saturday Q&A.\n\nMorning session: 10:00–11:00 UK time\nEvening session: 20:00–21:00 UK time\nCourse fee: £120 (UK) / €145 (Europe) / $165 (USA)\n\nOne thing to know: you'll need your own TikTok Seller account set up before the course starts — we can help you with that if you need it.",
+      action: { label: "Enrol in TikTok Training", type: "link", url: ENROL_URL + "?course=tiktok" }
     },
     ebay: {
       keywords: ["ebay", "e-bay"],
       menuLabel: "eBay Training",
       reply:
         "eBay Training starts on the 1st & 15th of every month. It runs for 2 weeks, Monday to Friday, 1 hour a day, plus a live Saturday Q&A.\n\nMorning session: 11:00–12:00 UK time\nEvening session: 21:00–22:00 UK time\nCourse fee: £120 (UK) / €145 (Europe) / $165 (USA)\n\nIt's 10 live classes covering everything from e-commerce basics and product hunting to listing, eBay policies, order processing and scaling.",
-      action: { label: "Enrol in eBay Training", type: "link", url: ENROL_URL }
+      action: { label: "Enrol in eBay Training", type: "link", url: ENROL_URL + "?course=ebay" }
     },
     amazon: {
       keywords: ["amazon"],
       menuLabel: "Amazon Training",
       reply:
-        "Amazon Training is coming soon! We haven't confirmed dates, duration or pricing yet — but I can let the team know you're interested so they can update you.",
-      action: { label: "Notify Me", type: "whatsapp", text: "Hi, please notify me when Amazon Training launches." }
+        "Amazon Mastery Training is 1 month of live online training. Enrolments open on 1 January 2027.\n\nCourse fee: £180 (UK). For euro or dollar prices, just ask us on WhatsApp.\n\nWe confirm start dates and class times with you on WhatsApp.",
+      action: { label: "Enrol in Amazon Training", type: "link", url: ENROL_URL + "?course=amazon" }
+    },
+    etsy: {
+      keywords: ["etsy"],
+      menuLabel: "Etsy Training",
+      reply:
+        "Etsy Training is taught live online. Enrolments open on 1 January 2027.\n\nThe fee, course length and class times are confirmed with you on WhatsApp.",
+      action: { label: "Enrol in Etsy Training", type: "link", url: ENROL_URL + "?course=etsy" }
+    },
+    vinted: {
+      keywords: ["vinted"],
+      menuLabel: "Vinted Training",
+      reply:
+        "Vinted Training is 1 week of live online training. Enrolments open on 1 January 2027.\n\nCourse fee: £95 (UK). For euro or dollar prices, just ask us on WhatsApp.\n\nWe confirm start dates and class times with you on WhatsApp.",
+      action: { label: "Enrol in Vinted Training", type: "link", url: ENROL_URL + "?course=vinted" }
     },
     consultation: {
       keywords: ["consult", "consultation", "£30", "account creation", "set up account", "setup account", "create account", "open account"],
@@ -61,32 +75,32 @@
       keywords: ["enrol", "enroll", "sign up", "signup", "register", "apply", "how do i start", "get started", "how to join", "want to join", "like to join", "book a place", "reserve"],
       menuLabel: "How to Enrol",
       reply:
-        "Enrolling takes about two minutes. Fill in the enrolment form — pick your course, batch start date and whether you want the morning or evening session — and it sends your details straight to us on WhatsApp.\n\nWe'll then confirm your place and send the bank transfer details privately.",
+        "Enrolling takes about two minutes. Fill in the enrolment form — pick your course, start date and whether you want the morning or evening session — and it sends your details straight to us on WhatsApp.\n\nWe'll then confirm your place and send the bank transfer details privately.",
       action: { label: "Open Enrolment Form", type: "link", url: ENROL_URL }
     },
     schedule: {
       keywords: ["schedule", "time", "timing", "timings", "when", "hours", "saturday", "q&a", "qa", "start date", "dates", "how long", "duration", "weeks"],
       menuLabel: "Class Times",
       reply:
-        "Both TikTok and eBay training run for 2 weeks, Monday to Friday, 1 hour a day, with a live Saturday Q&A. Sunday is off. New cohorts start on the 1st and 15th of every month.\n\nTikTok: 10:00–11:00 or 20:00–21:00 UK time\neBay: 11:00–12:00 or 21:00–22:00 UK time\n\nThe enrolment form shows the exact upcoming batch start dates you can pick from."
+        "Enrolments for 2027 open on 1 January.\n\nTikTok and eBay training run for 2 weeks, Monday to Friday, 1 hour a day, with a live Saturday Q&A. Sunday is off. New cohorts start on the 1st and 15th of every month.\n\nTikTok: 10:00–11:00 or 20:00–21:00 UK time\neBay: 11:00–12:00 or 21:00–22:00 UK time\n\nAmazon runs for 1 month and Vinted for 1 week. For Amazon, Etsy and Vinted, we confirm start dates and class times on WhatsApp."
     },
     price: {
       keywords: ["price", "cost", "fee", "fees", "how much", "pricing", "payment", "pay", "bank transfer", "bank details", "installment", "instalment"],
       menuLabel: "Fees & Payment",
       reply:
-        "TikTok Mastery Training and eBay Training are both £120 (UK) / €145 (Europe) / $165 (USA) for the full 2-week course — pay in whichever currency matches where you're based. The £30 Account Creation Consultation is a separate one-off fee and isn't deducted from that price.\n\nPayment is by bank transfer, arranged directly over WhatsApp — we'll share our account details privately once you're ready to enrol.",
+        "TikTok Seller Centre and eBay Training are both £120 (UK) / €145 (Europe) / $165 (USA) for the full 2-week course — pay in whichever currency matches where you're based.\n\nAmazon Mastery Training is £180 (1 month) and Vinted Training is £95 (1 week). For the Etsy fee, or euro and dollar prices for Amazon and Vinted, please ask us.\n\nThe £30 Account Creation Consultation is a separate one-off fee and isn't deducted from that price.\n\nPayment is by bank transfer, arranged directly over WhatsApp — we'll share our account details privately once you're ready to enrol.",
       action: { label: "Ask About Payment", type: "whatsapp", text: "Hi, I'd like to know more about payment for a training course." }
     },
     curriculum: {
       keywords: ["curriculum", "syllabus", "what will i learn", "what do i learn", "what's covered", "whats covered", "cover", "topics", "modules", "content"],
       reply:
-        "TikTok Mastery covers shop setup, product research, store optimisation, content strategy, TikTok ads, order fulfilment, scaling, and working as a virtual assistant offering these services to clients.\n\neBay Training is 10 live classes: Week 1 covers e-commerce fundamentals, why eBay, product hunting, sourcing and account creation. Week 2 covers professional listings, eBay policies, returns and refunds, order processing and scaling.",
-      action: { label: "See Full Curriculum", type: "link", url: "index.html#tiktok" }
+        "TikTok Seller Centre covers shop setup, product research, store optimisation, content strategy, TikTok ads, order fulfilment, scaling, and working as a virtual assistant offering these services to clients.\n\neBay Training is 10 live classes: Week 1 covers e-commerce fundamentals, why eBay, product hunting, sourcing and account creation. Week 2 covers professional listings, eBay policies, returns and refunds, order processing and scaling.",
+      action: { label: "See Full Curriculum", type: "link", url: "index.html#training" }
     },
     requirements: {
       keywords: ["do i need", "requirement", "prerequisite", "equipment", "laptop", "computer", "experience", "beginner", "qualification", "eligible"],
       reply:
-        "For the eBay course you don't need anything beyond a device with an internet connection — it starts from e-commerce fundamentals on Day 1.\n\nFor TikTok Mastery you'll need your own TikTok Seller account set up before training starts. If you'd like help getting that sorted, just ask us.",
+        "For the eBay course you don't need anything beyond a device with an internet connection — it starts from e-commerce fundamentals on Day 1.\n\nFor TikTok Seller Centre you'll need your own TikTok Seller account set up before training starts. If you'd like help getting that sorted, just ask us.",
       action: { label: "Ask About Requirements", type: "whatsapp", text: "Hi, I have a question about what I need before joining a training course." }
     },
     format: {
@@ -132,7 +146,7 @@
   // Pakistan" and "what timezone" answer the actual question instead of
   // matching the looser "join"/"time" keywords further down.
   var TOPIC_ORDER = [
-    "tiktok", "ebay", "amazon", "consultation",
+    "tiktok", "ebay", "amazon", "etsy", "vinted", "consultation",
     "certificate", "refund", "curriculum", "requirements", "format",
     "location", "enrol", "schedule", "price", "human", "facebook"
   ];
