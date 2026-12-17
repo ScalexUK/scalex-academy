@@ -319,6 +319,12 @@ section { padding: var(--space-9) 0; scroll-margin-top: var(--header-height); }
   .nav-toggle { display: inline-flex; }
 }
 
+/* Small laptops: the full menu and both buttons don't fit side by side, so the
+   WhatsApp button drops to its icon instead of pushing the page sideways. */
+@media (min-width: 981px) and (max-width: 1120px) {
+  .header-actions .btn-whatsapp span.long { display: none; }
+}
+
 @media (max-width: 460px) {
   .header-actions .btn-primary.btn-sm { display: none; }
 }

@@ -148,7 +148,7 @@ If a future change makes Vercel try to build/run something, check those two sett
 
 ## eBay account-deletion endpoint (`api/ebay/account-deletion.mjs`)
 
-Added for the client's separate **ScaleX UK eBay seller tools**: eBay requires every app with production API keys to run a Marketplace Account Deletion webhook. It lives at **`https://scalex-academy.vercel.app/api/ebay/account-deletion`** (this repo's Vercel project, `scalex-academy`), is a single Vercel Function and **does not touch the website**. Note: the custom domain scalexuk.org is served by a *different* Vercel project (`scalexuk-site`, not Git-connected), so the endpoint is not on scalexuk.org. Nothing in `public/`, `server.js` or `vercel.json` was changed for it.
+Added for the client's separate **ScaleX UK eBay seller tools**: eBay requires every app with production API keys to run a Marketplace Account Deletion webhook. It lives at **`https://scalex-academy.vercel.app/api/ebay/account-deletion`** (this repo's Vercel project, `scalex-academy`), is a single Vercel Function and **does not touch the website**. Note: the custom domain scalexuk.org is served by a *different* Vercel project (`scalexuk-site`). Since Dec 2026 that project **is** connected to this repo too, so a push to `main` publishes to scalexuk.org automatically. The registered eBay endpoint stays on scalex-academy.vercel.app. Nothing in `public/`, `server.js` or `vercel.json` was changed for it.
 
 - **What it does** (per https://developer.ebay.com/develop/guides/sell/marketplace-user-account-deletion):
   - `GET ?challenge_code=` returns `{"challengeResponse": sha256(code + EBAY_VERIFICATION_TOKEN + endpoint)}`.
