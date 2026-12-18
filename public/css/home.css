@@ -367,6 +367,23 @@
   .week-columns { grid-template-columns: 1fr; }
 }
 
+/* ---------- Account management (VA services) ---------- */
+.flyer { display: block; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+.flyer img { width: 100%; height: auto; }
+
+.manage-wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--space-6); align-items: center; }
+.manage-wrap > * { min-width: 0; }
+.manage-card { padding: var(--space-6); }
+.manage-card h3 { font-size: 20px; margin-bottom: var(--space-4); }
+.manage-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); }
+.manage-list div { display: flex; align-items: center; gap: var(--space-2); font-size: 14.5px; color: var(--charcoal-700); }
+.manage-list svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--brand-500); }
+.manage-note { margin: var(--space-5) 0; font-size: 14px; color: var(--charcoal-700); }
+.manage-card .btn { white-space: normal; }
+
+@media (max-width: 980px) { .manage-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 400px) { .manage-list { grid-template-columns: 1fr; } }
+
 /* ---------- Consultation ---------- */
 .consultation-card {
   background: var(--gradient-brand);

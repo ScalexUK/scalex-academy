@@ -62,6 +62,13 @@
         "Vinted Training is 1 week of live online training. Enrolments open on 1 January 2027.\n\nCourse fee: £95 (UK). For euro or dollar prices, just ask us on WhatsApp.\n\nWe confirm start dates and class times with you on WhatsApp.",
       action: { label: "Enrol in Vinted Training", type: "link", url: ENROL_URL + "?course=vinted" }
     },
+    management: {
+      keywords: ["account management", "manage my", "manage our", "management service", "store management", "shop management", "virtual assistant", "va service", "run my shop", "run my store"],
+      menuLabel: "Account Management",
+      reply:
+        "Yes — our virtual assistants can manage your TikTok Shop or eBay store for you. That covers product listing, store optimisation, order management, shipping and tracking, customer service, returns and refunds, and account growth.\n\nMessage us on WhatsApp about your shop and we'll explain how it works and what it costs.",
+      action: { label: "Ask About Account Management", type: "whatsapp", text: "Hi, I'm interested in account management (VA services) for my TikTok / eBay store." }
+    },
     consultation: {
       keywords: ["consult", "consultation", "£30", "account creation", "set up account", "setup account", "create account", "open account"],
       menuLabel: "£30 Consultation",
@@ -139,6 +146,8 @@
     }
   };
 
+  // `management` is first so "can you manage my eBay store" isn't answered
+  // with the eBay course.
   // Checked in this order, so the more specific topic wins when a message
   // could match several (e.g. "how much is the consultation" hits
   // `consultation`, not `price`).
@@ -146,7 +155,7 @@
   // Pakistan" and "what timezone" answer the actual question instead of
   // matching the looser "join"/"time" keywords further down.
   var TOPIC_ORDER = [
-    "tiktok", "ebay", "amazon", "etsy", "vinted", "consultation",
+    "management", "tiktok", "ebay", "amazon", "etsy", "vinted", "consultation",
     "certificate", "refund", "curriculum", "requirements", "format",
     "location", "enrol", "schedule", "price", "human", "facebook"
   ];

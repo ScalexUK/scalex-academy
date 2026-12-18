@@ -37,9 +37,16 @@ What was pulled in from the flyers, in `index.html`:
 
 - **TikTok** (`#tiktok` poster, `.curriculum-block`): an 8-item "What You'll Learn" list (shop setup, product research, store optimisation, content strategy, ads, fulfilment, scaling, and working as a VA and offering these services to clients), a prerequisite callout (must have a TikTok Seller account before joining — offer to help via WhatsApp), and a note that TikTok Shop operates in the USA/UK/Italy/Germany/Spain "and many more countries."
 - **eBay** (`#ebay` section, the `.card` block after the poster): a full 2-week, day-by-day curriculum — Week 1 "Foundation & Setup" (Days 1–5: e-commerce fundamentals, why eBay, product hunting, product sourcing, account creation) and Week 2 "Operations & Growth" (Days 6–10: professional listing, eBay policies, returns/refunds, order processing, scaling), plus a "10 live classes / 5 classes per week / practical hands-on training" stat row.
-- The flyers also mention "Work as a Virtual Assistant & Offer Services to Clients," which connects to a separate VA-services flyer from the original Step-1 research (`image 2.png` at the project root, TikTok/eBay store management as a done-for-you service). **Client decision: leave this out** — it's a different offering from the training courses and is not being built into the site. Don't add a VA-services section without new instruction.
+- The flyers also mention "Work as a Virtual Assistant & Offer Services to Clients," which connects to a separate VA-services flyer from the original Step-1 research (`image 2.png` at the project root, TikTok/eBay store management as a done-for-you service). **Originally left out; the client asked for it on 18 Dec 2026, and it is now live** — see "Account management" below.
 - **No personal name is used anywhere on the site, by design.** Two different marketing flyers gave two different founder names/nicknames across sessions ("Kashif Chaudhary" and "Kashif Baba"). Client clarified: **neither is correct** — the business identity is "ScaleX Academy UK" only, no individual named. There was never a founder section on this (v2, Airbnb-style) build to remove, but treat this as settled: do not introduce a founder name or founder section in future work unless the client explicitly asks and supplies the name themselves.
 - Not added: flag emoji for the country list (see bug #4 below) — spelled out in words instead.
+
+## Account management (VA services)
+
+Added 18 Dec 2026 at the client's request: `#account-management` in `index.html` (between eBay and Consultation), a nav and footer link, and the chatbot's `management` topic (first in `TOPIC_ORDER`, so "manage my eBay store" doesn't match the eBay course).
+
+- Services listed are exactly the seven on the client's poster (`assets/account-management-poster.jpg`). **No price or profit share is published**; the copy sends people to WhatsApp. Don't add one without the client's say-so.
+- The client also sent a TikTok/eBay training poster, then asked for only the VA services one to be published. Don't add the training poster without new instruction.
 
 ## Payment information
 
@@ -206,7 +213,7 @@ Nothing outstanding from the original Step 2 scope — chatbot, detailed trainin
 - Amazon, Etsy and Vinted start dates, class times and euro/dollar prices.
 - Real photos of ScaleX's own staff/students — still none, by design (privacy — see "Testimonials"). The site does now use three free-license stock photos (Unsplash, no attribution required) for general atmosphere — hero, About, and Consultation sections — plus the real logo (`public/assets/logo.png`) and the real TikTok/eBay platform badges (`tiktok-badge.jpg`, `ebay-logo.png`).
 
-**Settled, not open:** VA-services (client said leave it out) and founder naming (client said use only "ScaleX Academy UK," no individual name) — see "Detailed training content" above. Don't revisit either without new instruction.
+**Settled, not open:** founder naming (client said use only "ScaleX Academy UK," no individual name) — see "Detailed training content" above. Don't revisit it without new instruction.
 
 ## Running it
 
