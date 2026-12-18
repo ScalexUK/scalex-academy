@@ -29,7 +29,7 @@
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-  // Facts the client hasn't given yet (Etsy length; Amazon, Etsy and
+  // Facts the client hasn't given yet (Amazon, Etsy and
   // Vinted start dates and class times) are never guessed: the form says they
   // are confirmed on WhatsApp.
   var TO_CONFIRM = "Confirmed on WhatsApp";
@@ -65,7 +65,7 @@
       ],
       batches: upcomingStarts()
     },
-    etsy: { name: "Etsy Training", feeGbp: 95, duration: TO_CONFIRM, note: CONFIRM_NOTE, sessions: PREFERENCE, batches: DATE_TO_CONFIRM },
+    etsy: { name: "Etsy Training", feeGbp: 95, duration: "1 week", note: CONFIRM_NOTE, sessions: PREFERENCE, batches: DATE_TO_CONFIRM },
     vinted: { name: "Vinted Training", feeGbp: 95, duration: "1 week", note: CONFIRM_NOTE, sessions: PREFERENCE, batches: DATE_TO_CONFIRM }
   };
 

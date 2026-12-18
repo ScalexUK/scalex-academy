@@ -24,7 +24,7 @@
   //
   // Ground rule for every reply below: only state things the client has
   // actually confirmed. Where something isn't confirmed (certificates,
-  // refunds, missed classes, the Etsy course length, Amazon/Etsy/Vinted class times), the bot says so honestly and
+  // refunds, missed classes, Amazon/Etsy/Vinted class times), the bot says so honestly and
   // hands off to a human rather than inventing an answer.
   var TOPICS = {
     tiktok: {
@@ -52,7 +52,7 @@
       keywords: ["etsy"],
       menuLabel: "Etsy Training",
       reply:
-        "Etsy Training is taught live online. Enrolments open on 1 January 2027.\n\nCourse fee: £95 (UK). For euro or dollar prices, just ask us on WhatsApp.\n\nWe confirm the course length, start dates and class times with you on WhatsApp.",
+        "Etsy Training is 1 week of live online training. Enrolments open on 1 January 2027.\n\nCourse fee: £95 (UK). For euro or dollar prices, just ask us on WhatsApp.\n\nWe confirm start dates and class times with you on WhatsApp.",
       action: { label: "Enrol in Etsy Training", type: "link", url: ENROL_URL + "?course=etsy" }
     },
     vinted: {
@@ -82,13 +82,13 @@
       keywords: ["schedule", "time", "timing", "timings", "when", "hours", "saturday", "q&a", "qa", "start date", "dates", "how long", "duration", "weeks"],
       menuLabel: "Class Times",
       reply:
-        "Enrolments for 2027 open on 1 January.\n\nTikTok and eBay training run for 2 weeks, Monday to Friday, 1 hour a day, with a live Saturday Q&A. Sunday is off. New cohorts start on the 1st and 15th of every month.\n\nTikTok: 10:00–11:00 or 20:00–21:00 UK time\neBay: 11:00–12:00 or 21:00–22:00 UK time\n\nAmazon runs for 1 month and Vinted for 1 week. For Amazon, Etsy and Vinted, we confirm start dates and class times on WhatsApp."
+        "Enrolments for 2027 open on 1 January.\n\nTikTok and eBay training run for 2 weeks, Monday to Friday, 1 hour a day, with a live Saturday Q&A. Sunday is off. New cohorts start on the 1st and 15th of every month.\n\nTikTok: 10:00–11:00 or 20:00–21:00 UK time\neBay: 11:00–12:00 or 21:00–22:00 UK time\n\nAmazon runs for 1 month, and Etsy and Vinted for 1 week each. For Amazon, Etsy and Vinted, we confirm start dates and class times on WhatsApp."
     },
     price: {
       keywords: ["price", "cost", "fee", "fees", "how much", "pricing", "payment", "pay", "bank transfer", "bank details", "installment", "instalment"],
       menuLabel: "Fees & Payment",
       reply:
-        "TikTok Seller Centre and eBay Training are both £120 (UK) / €145 (Europe) / $165 (USA) for the full 2-week course — pay in whichever currency matches where you're based.\n\nAmazon Mastery Training is £180 (1 month), Vinted Training is £95 (1 week) and Etsy Training is £95. For euro and dollar prices for Amazon, Etsy and Vinted, please ask us.\n\nThe £30 Account Creation Consultation is a separate one-off fee and isn't deducted from that price.\n\nPayment is by bank transfer, arranged directly over WhatsApp — we'll share our account details privately once you're ready to enrol.",
+        "TikTok Seller Centre and eBay Training are both £120 (UK) / €145 (Europe) / $165 (USA) for the full 2-week course — pay in whichever currency matches where you're based.\n\nAmazon Mastery Training is £180 (1 month), and Etsy Training and Vinted Training are £95 each (1 week). For euro and dollar prices for Amazon, Etsy and Vinted, please ask us.\n\nThe £30 Account Creation Consultation is a separate one-off fee and isn't deducted from that price.\n\nPayment is by bank transfer, arranged directly over WhatsApp — we'll share our account details privately once you're ready to enrol.",
       action: { label: "Ask About Payment", type: "whatsapp", text: "Hi, I'd like to know more about payment for a training course." }
     },
     curriculum: {
