@@ -43,10 +43,14 @@ What was pulled in from the flyers, in `index.html`:
 
 ## Account management (VA services)
 
-Added 18 Dec 2026 at the client's request: `#account-management` in `index.html` (between eBay and Consultation), a nav and footer link, and the chatbot's `management` topic (first in `TOPIC_ORDER`, so "manage my eBay store" doesn't match the eBay course).
+Added 18 Dec 2026 at the client's request: `#account-management` in `index.html` (between eBay and Consultation), a nav and footer link, and the chatbot's `management` topic (ahead of the courses in `TOPIC_ORDER`, so "manage my eBay store" doesn't match the eBay course).
 
 - Services listed are exactly the seven on the client's poster (`assets/account-management-poster.jpg`). **No price or profit share is published**; the copy sends people to WhatsApp. Don't add one without the client's say-so.
 - The client also sent a TikTok/eBay training poster, then asked for only the VA services one to be published. Don't add the training poster without new instruction.
+
+## One-on-one TikTok training
+
+Added 18 Dec 2026 at the client's request: a poster and card under the five course cards in `#training`, plus the chatbot's `oneOnOne` topic (checked before `tiktok`). TikTok Seller Centre only. Price, length and times are **not confirmed**, so the copy sends people to WhatsApp; don't reuse the group course's £120 here. It isn't an option on `enrol.html`.
 
 ## Payment information
 

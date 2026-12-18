@@ -373,6 +373,7 @@
 
 .manage-wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--space-6); align-items: center; }
 .manage-wrap > * { min-width: 0; }
+.one-on-one { margin-top: var(--space-7); }
 .manage-card { padding: var(--space-6); }
 .manage-card h3 { font-size: 20px; margin-bottom: var(--space-4); }
 .manage-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); }
@@ -380,6 +381,7 @@
 .manage-list svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--brand-500); }
 .manage-note { margin: var(--space-5) 0; font-size: 14px; color: var(--charcoal-700); }
 .manage-card .btn { white-space: normal; }
+.manage-card .btn svg { flex-shrink: 0; }
 
 @media (max-width: 980px) { .manage-wrap { grid-template-columns: 1fr; } }
 @media (max-width: 400px) { .manage-list { grid-template-columns: 1fr; } }

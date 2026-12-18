@@ -62,6 +62,13 @@
         "Vinted Training is 1 week of live online training. Enrolments open on 1 January 2027.\n\nCourse fee: £95 (UK). For euro or dollar prices, just ask us on WhatsApp.\n\nWe confirm start dates and class times with you on WhatsApp.",
       action: { label: "Enrol in Vinted Training", type: "link", url: ENROL_URL + "?course=vinted" }
     },
+    oneOnOne: {
+      keywords: ["one on one", "one-on-one", "one to one", "one-to-one", "1 on 1", "1-on-1", "1 to 1", "1-to-1", "1:1", "private class", "private lesson", "private training", "personal training"],
+      menuLabel: "One-on-One Training",
+      reply:
+        "Yes — TikTok Seller Centre Training is now available one on one. It's live, personal training, practical and step by step, with dedicated support.\n\nMessage us on WhatsApp for the price and available times.",
+      action: { label: "Ask About One-on-One", type: "whatsapp", text: "Hi, I'm interested in One-on-One TikTok Seller Centre Training." }
+    },
     management: {
       keywords: ["account management", "manage my", "manage our", "management service", "store management", "shop management", "virtual assistant", "va service", "run my shop", "run my store"],
       menuLabel: "Account Management",
@@ -146,8 +153,9 @@
     }
   };
 
-  // `management` is first so "can you manage my eBay store" isn't answered
-  // with the eBay course.
+  // `oneOnOne` and `management` come first so "one to one TikTok training"
+  // isn't answered with the group course, and "can you manage my eBay store"
+  // isn't answered with the eBay course.
   // Checked in this order, so the more specific topic wins when a message
   // could match several (e.g. "how much is the consultation" hits
   // `consultation`, not `price`).
@@ -155,7 +163,7 @@
   // Pakistan" and "what timezone" answer the actual question instead of
   // matching the looser "join"/"time" keywords further down.
   var TOPIC_ORDER = [
-    "management", "tiktok", "ebay", "amazon", "etsy", "vinted", "consultation",
+    "oneOnOne", "management", "tiktok", "ebay", "amazon", "etsy", "vinted", "consultation",
     "certificate", "refund", "curriculum", "requirements", "format",
     "location", "enrol", "schedule", "price", "human", "facebook"
   ];
